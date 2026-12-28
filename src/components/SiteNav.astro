@@ -1,0 +1,31 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<nav class="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+    <a href="/" class="flex items-center gap-2 font-bold tracking-tight">
+      <span class="inline-flex items-center justify-center rounded-md bg-primary p-1.5 text-primary-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+      </span>
+      Packed
+    </a>
+    {!compact && (
+      <div class="hidden items-center gap-6 text-sm md:flex">
+        <a href="/#features" class="text-muted-foreground transition-colors hover:text-foreground">Features</a>
+        <a href="/#how-it-works" class="text-muted-foreground transition-colors hover:text-foreground">How it works</a>
+        <a href="/#pricing" class="text-muted-foreground transition-colors hover:text-foreground">Pricing</a>
+      </div>
+    )}
+    <div class="flex items-center gap-3">
+      {!compact && (
+        <a href="https://app.packed.ink" class="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline-block">Log in</a>
+      )}
+      <a href="https://app.packed.ink" class="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">Get started</a>
+    </div>
+  </div>
+</nav>
