@@ -1,36 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import BrowserFrame from "../components/BrowserFrame.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import "../styles/global.css";
 ---
 
-<Layout title="Packed — Fulfillment workspace for print shops">
+<Layout title="Packed - Fulfillment workspace for print shops">
 
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <nav class="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-      <a href="/" class="flex items-center gap-2 font-bold tracking-tight">
-        <span class="inline-flex items-center justify-center rounded-md bg-primary p-1.5 text-primary-foreground">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
-        </span>
-        Packed
-      </a>
-      <div class="hidden items-center gap-6 text-sm md:flex">
-        <a href="#features" class="text-muted-foreground transition-colors hover:text-foreground">Features</a>
-        <a href="#how-it-works" class="text-muted-foreground transition-colors hover:text-foreground">How it works</a>
-        <a href="#pricing" class="text-muted-foreground transition-colors hover:text-foreground">Pricing</a>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="https://app.packed.ink" class="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline-block">Log in</a>
-        <a href="https://app.packed.ink" class="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">Get started</a>
-      </div>
-    </div>
-  </nav>
+  <SiteNav />
 
   <!-- ═══════════════ HERO ═══════════════ -->
   <section class="relative overflow-hidden">
     <div class="mx-auto grid max-w-6xl gap-0 px-6 py-20 md:grid-cols-2 md:py-32">
-      <!-- Left — text -->
+      <!-- Left - text -->
       <div class="flex flex-col justify-center gap-6 md:pr-12">
         <div class="inline-flex w-fit items-center gap-1.5 rounded-md border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -40,7 +23,7 @@ import "../styles/global.css";
           The fulfillment workspace for print&nbsp;shops
         </h1>
         <p class="max-w-md text-lg text-muted-foreground">
-          Pack orders, buy discounted shipping labels, print packing slips, and notify customers — whether you ship, deliver locally, or hand off at the counter.
+          Pack orders, buy discounted shipping labels, print packing slips, and notify customers - whether you ship, deliver locally, or hand off at the counter.
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="https://app.packed.ink" class="inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
@@ -52,7 +35,7 @@ import "../styles/global.css";
         </div>
       </div>
 
-      <!-- Right — live product screenshot -->
+      <!-- Right - live product screenshot -->
       <div class="relative mt-12 md:mt-0 md:translate-x-2 lg:translate-x-4">
         <BrowserFrame
           src="/screenshots/orders-list.webp"
@@ -71,23 +54,23 @@ import "../styles/global.css";
       <div class="mb-12 max-w-2xl">
         <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Everything between the order and the door</h2>
         <p class="mt-3 text-muted-foreground">
-          Ship, deliver locally, or prep for pickup — Packed gives your team one workspace to manage it all.
+          Ship, deliver locally, or prep for pickup - Packed gives your team one workspace to manage it all.
         </p>
       </div>
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Feature 1 — Orders & Fulfillment -->
+        <!-- Feature 1 - Orders & Fulfillment -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
           </div>
           <h3 class="font-bold tracking-tight">Orders &amp; fulfillment</h3>
           <p class="mt-1 text-sm text-muted-foreground">
-            Create orders with line items, assign customers, and choose a fulfillment method — shipping, local delivery, or in-store pickup. Filter, search, and track status from Pending to Shipped.
+            Create orders with line items, assign customers, and choose a fulfillment method - shipping, local delivery, or in-store pickup. Filter, search, and track status from Pending to Shipped.
           </p>
         </div>
 
-        <!-- Feature 2 — Drag-and-Drop Packing -->
+        <!-- Feature 2 - Drag-and-Drop Packing -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
@@ -98,7 +81,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 3 — Multi-Carrier Shipping -->
+        <!-- Feature 3 - Multi-Carrier Shipping -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
@@ -109,7 +92,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 4 — Live Tracking -->
+        <!-- Feature 4 - Live Tracking -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -120,7 +103,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 5 — Customer Directory -->
+        <!-- Feature 5 - Customer Directory -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -131,7 +114,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 6 — Customer Notifications -->
+        <!-- Feature 6 - Customer Notifications -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -142,7 +125,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 7 — Document Template Editor -->
+        <!-- Feature 7 - Document Template Editor -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M2 15s2-2 4-2 4 2 4 2"/><path d="M2 19s2-2 4-2 4 2 4 2"/></svg>
@@ -153,18 +136,18 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 8 — Printing -->
+        <!-- Feature 8 - Printing -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           </div>
           <h3 class="font-bold tracking-tight">Packing slips &amp; labels</h3>
           <p class="mt-1 text-sm text-muted-foreground">
-            Print packing slips, box labels, and pickup labels in one click. Multiple templates per type with a default — choose from a dropdown right on the order page.
+            Print packing slips, box labels, and pickup labels in one click. Multiple templates per type with a default - choose from a dropdown right on the order page.
           </p>
         </div>
 
-        <!-- Feature 9 — White-Label Branding -->
+        <!-- Feature 9 - White-Label Branding -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -175,7 +158,7 @@ import "../styles/global.css";
           </p>
         </div>
 
-        <!-- Feature 10 — API & Webhooks -->
+        <!-- Feature 10 - API & Webhooks -->
         <div class="rounded-md border bg-card p-6">
           <div class="mb-3 inline-flex items-center justify-center rounded-md bg-accent/10 p-2 text-accent">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
@@ -195,7 +178,7 @@ import "../styles/global.css";
       <div class="mb-12 max-w-2xl">
         <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Four steps. Order to doorstep.</h2>
         <p class="mt-3 text-muted-foreground">
-          Whether you ship, deliver locally, or hand off at the counter — the workflow is the same.
+          Whether you ship, deliver locally, or hand off at the counter - the workflow is the same.
         </p>
       </div>
 
@@ -204,7 +187,7 @@ import "../styles/global.css";
           <div class="mb-3 flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">1</div>
           <h3 class="font-bold tracking-tight">Create the order</h3>
           <p class="mt-1 text-sm text-muted-foreground">
-            Add line items, assign a customer, and choose a fulfillment method — shipping, local delivery, or in-store pickup.
+            Add line items, assign a customer, and choose a fulfillment method - shipping, local delivery, or in-store pickup.
           </p>
         </div>
         <div class="relative">
@@ -218,7 +201,7 @@ import "../styles/global.css";
           <div class="mb-3 flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground">3</div>
           <h3 class="font-bold tracking-tight">Ship or mark ready</h3>
           <p class="mt-1 text-sm text-muted-foreground">
-            Buy discounted labels from USPS, UPS, or FedEx — per box or all at once. For pickup orders, mark them ready with one click.
+            Buy discounted labels from USPS, UPS, or FedEx - per box or all at once. For pickup orders, mark them ready with one click.
           </p>
         </div>
         <div class="relative">
@@ -440,47 +423,6 @@ import "../styles/global.css";
     </div>
   </section>
 
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="border-t bg-muted/30 py-12">
-    <div class="mx-auto grid max-w-6xl gap-10 px-6 text-sm text-muted-foreground sm:grid-cols-2 md:grid-cols-4">
-      <div class="sm:col-span-2 md:col-span-2">
-        <div class="flex items-center gap-2 text-foreground">
-          <span class="inline-flex items-center justify-center rounded-md bg-primary p-1 text-primary-foreground">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>
-          </span>
-          <span class="font-medium tracking-tight">Packed</span>
-        </div>
-        <p class="mt-3 max-w-xs">&copy; {new Date().getFullYear()} Packed by PrintPro Strategies, LLC. All rights reserved.</p>
-      </div>
-      <div>
-        <p class="mb-3 font-medium text-foreground">Product</p>
-        <ul class="space-y-2">
-          <li>
-            <a href="https://packed.userjot.com/feedback" target="_blank" rel="noopener" class="transition-colors hover:text-foreground">Request a feature</a>
-          </li>
-          <li>
-            <a href="https://packed.userjot.com/updates" target="_blank" rel="noopener" class="transition-colors hover:text-foreground">Changelog</a>
-          </li>
-          <li>
-            <a href="https://packed.userjot.com/roadmap" target="_blank" rel="noopener" class="transition-colors hover:text-foreground">Roadmap</a>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <p class="mb-3 font-medium text-foreground">Contact</p>
-        <ul class="space-y-2">
-          <li>
-            <a href="mailto:hello@packed.ink" class="transition-colors hover:text-foreground">hello@packed.ink</a>
-          </li>
-          <li>
-            <a href="https://app.packed.ink" class="transition-colors hover:text-foreground">Log in</a>
-          </li>
-          <li>
-            <a href="https://app.packed.ink" class="transition-colors hover:text-foreground">Sign up</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
 </Layout>

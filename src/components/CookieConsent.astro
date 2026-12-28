@@ -1,0 +1,273 @@
+---
+---
+
+<!-- Cookie consent banner -->
+<div
+  id="cookie-banner"
+  class="cookie-banner fixed inset-x-0 bottom-0 z-[100] hidden border-t bg-card p-4 shadow-[0_-8px_30px_hsl(240_10%_10%/0.08)] sm:p-5"
+  role="dialog"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-desc"
+  aria-live="polite"
+>
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div class="max-w-2xl">
+      <p id="cookie-banner-title" class="text-sm font-semibold text-foreground">Cookies on Packed</p>
+      <p id="cookie-banner-desc" class="mt-1 text-sm text-muted-foreground">
+        We use cookies to keep the site working and, with your okay, to understand how people use Packed and improve our marketing. You can accept all, reject non-essential, or customize. See our
+        <a href="/cookies" class="underline underline-offset-2 transition-colors hover:text-foreground">Cookie Policy</a>.
+      </p>
+    </div>
+    <div class="flex flex-shrink-0 flex-wrap gap-2">
+      <button
+        type="button"
+        data-consent-action="reject"
+        class="inline-flex h-9 items-center rounded-md border px-3 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        Reject Non-Essential
+      </button>
+      <button
+        type="button"
+        data-consent-action="customize"
+        class="inline-flex h-9 items-center rounded-md border px-3 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        Customize
+      </button>
+      <button
+        type="button"
+        data-consent-action="accept"
+        class="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        Accept All
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Preferences modal -->
+<div
+  id="cookie-modal"
+  class="cookie-modal fixed inset-0 z-[110] hidden items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cookie-modal-title"
+>
+  <div class="absolute inset-0 bg-foreground/40" data-consent-action="close-modal"></div>
+  <div class="relative z-10 w-full max-w-lg rounded-md border bg-card p-6 shadow-lg">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 id="cookie-modal-title" class="text-lg font-bold tracking-tight">Cookie preferences</h2>
+        <p class="mt-1 text-sm text-muted-foreground">
+          Choose which cookies we can use. Strictly necessary cookies stay on so the site works.
+        </p>
+      </div>
+      <button
+        type="button"
+        data-consent-action="close-modal"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        aria-label="Close cookie preferences"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="mt-6 space-y-4">
+      <div class="rounded-md border p-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold">Strictly Necessary</p>
+            <p class="mt-0.5 text-xs text-muted-foreground">Required for security, consent storage, and basic site function. Always on.</p>
+          </div>
+          <span class="shrink-0 whitespace-nowrap rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">Always on</span>
+        </div>
+      </div>
+
+      <label class="flex cursor-pointer items-start justify-between gap-3 rounded-md border p-4">
+        <div>
+          <p class="text-sm font-semibold">Analytics</p>
+          <p class="mt-0.5 text-xs text-muted-foreground">Helps us understand how the marketing site is used so we can improve it.</p>
+        </div>
+        <input
+          id="consent-analytics"
+          type="checkbox"
+          class="mt-1 h-4 w-4 accent-[hsl(220_90%_50%)]"
+        />
+      </label>
+
+      <label class="flex cursor-pointer items-start justify-between gap-3 rounded-md border p-4">
+        <div>
+          <p class="text-sm font-semibold">Marketing</p>
+          <p class="mt-0.5 text-xs text-muted-foreground">Used for advertising measurement and personalization through Google Tag Manager tags you approve.</p>
+        </div>
+        <input
+          id="consent-marketing"
+          type="checkbox"
+          class="mt-1 h-4 w-4 accent-[hsl(220_90%_50%)]"
+        />
+      </label>
+    </div>
+
+    <div class="mt-6 flex flex-wrap justify-end gap-2">
+      <button
+        type="button"
+        data-consent-action="reject"
+        class="inline-flex h-9 items-center rounded-md border px-3 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        Reject Non-Essential
+      </button>
+      <button
+        type="button"
+        data-consent-action="save"
+        class="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        Save Preferences
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = "packed-cookie-consent";
+
+    function gtag() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(arguments);
+    }
+
+    function readConsent() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (typeof parsed !== "object" || parsed === null) return null;
+        return {
+          necessary: true,
+          analytics: !!parsed.analytics,
+          marketing: !!parsed.marketing,
+          updatedAt: parsed.updatedAt || null,
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeConsent(consent) {
+      var payload = {
+        necessary: true,
+        analytics: !!consent.analytics,
+        marketing: !!consent.marketing,
+        updatedAt: new Date().toISOString(),
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      applyConsent(payload);
+      return payload;
+    }
+
+    function applyConsent(consent) {
+      var analytics = consent.analytics ? "granted" : "denied";
+      var marketing = consent.marketing ? "granted" : "denied";
+      gtag("consent", "update", {
+        ad_storage: marketing,
+        ad_user_data: marketing,
+        ad_personalization: marketing,
+        analytics_storage: analytics,
+        functionality_storage: "granted",
+        security_storage: "granted",
+      });
+      window.dispatchEvent(
+        new CustomEvent("packed:consent-updated", { detail: consent })
+      );
+    }
+
+    function showBanner(show) {
+      var banner = document.getElementById("cookie-banner");
+      if (!banner) return;
+      banner.classList.toggle("hidden", !show);
+    }
+
+    function showModal(show) {
+      var modal = document.getElementById("cookie-modal");
+      if (!modal) return;
+      modal.classList.toggle("hidden", !show);
+      modal.classList.toggle("flex", show);
+      if (show) {
+        var existing = readConsent() || { analytics: false, marketing: false };
+        var analyticsInput = document.getElementById("consent-analytics");
+        var marketingInput = document.getElementById("consent-marketing");
+        if (analyticsInput) analyticsInput.checked = !!existing.analytics;
+        if (marketingInput) marketingInput.checked = !!existing.marketing;
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+        if (!readConsent()) showBanner(true);
+      }
+    }
+
+    function openPreferences() {
+      showBanner(false);
+      showModal(true);
+    }
+
+    function acceptAll() {
+      writeConsent({ analytics: true, marketing: true });
+      showBanner(false);
+      showModal(false);
+    }
+
+    function rejectNonEssential() {
+      writeConsent({ analytics: false, marketing: false });
+      showBanner(false);
+      showModal(false);
+    }
+
+    function savePreferences() {
+      var analyticsInput = document.getElementById("consent-analytics");
+      var marketingInput = document.getElementById("consent-marketing");
+      writeConsent({
+        analytics: !!(analyticsInput && analyticsInput.checked),
+        marketing: !!(marketingInput && marketingInput.checked),
+      });
+      showBanner(false);
+      showModal(false);
+    }
+
+    function onReady() {
+      var existing = readConsent();
+      if (!existing) {
+        showBanner(true);
+      }
+
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!(target instanceof Element)) return;
+        var actionEl = target.closest("[data-consent-action]");
+        if (!actionEl) return;
+        var action = actionEl.getAttribute("data-consent-action");
+        if (action === "accept") acceptAll();
+        else if (action === "reject") rejectNonEssential();
+        else if (action === "customize") openPreferences();
+        else if (action === "save") savePreferences();
+        else if (action === "close-modal") showModal(false);
+        else if (action === "open-settings") openPreferences();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") showModal(false);
+      });
+
+      window.PackedConsent = {
+        open: openPreferences,
+        acceptAll: acceptAll,
+        rejectNonEssential: rejectNonEssential,
+        get: readConsent,
+      };
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", onReady);
+    } else {
+      onReady();
+    }
+  })();
+</script>

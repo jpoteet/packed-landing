@@ -1,10 +1,13 @@
 ---
+import CookieConsent from "../components/CookieConsent.astro";
+
 interface Props {
   title: string;
   description?: string;
 }
 
 const { title, description = "White-label fulfillment and shipping workspace for print shops and small production teams." } = Astro.props;
+const gtmId = "GTM-5PVL8886";
 ---
 
 <!doctype html>
@@ -25,8 +28,60 @@ const { title, description = "White-label fulfillment and shipping workspace for
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://packed.ink" />
+
+    <!-- Google Consent Mode v2 defaults (must run before GTM) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      try {
+        var saved = localStorage.getItem('packed-cookie-consent');
+        if (saved) {
+          var c = JSON.parse(saved);
+          var analytics = c && c.analytics ? 'granted' : 'denied';
+          var marketing = c && c.marketing ? 'granted' : 'denied';
+          gtag('consent', 'update', {
+            ad_storage: marketing,
+            ad_user_data: marketing,
+            ad_personalization: marketing,
+            analytics_storage: analytics,
+            functionality_storage: 'granted',
+            security_storage: 'granted'
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script is:inline define:vars={{ gtmId }}>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer',gtmId);
+    </script>
   </head>
   <body class="min-h-screen bg-background text-foreground font-sans antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
     <slot />
+    <CookieConsent />
   </body>
 </html>
